@@ -501,7 +501,7 @@ Ship PWA install + offline caching and complete mobile testing.
 
 ## Immediate Next Step
 
-All planned phases complete. Next priorities: implement and test screen-awake behavior during active sessions, verify live system-theme tracking on mobile devices, localize ambulance handoff text, mobile device testing (iPhone Safari, Android Chrome), and remaining a11y items (focusable elements with labels, skip-nav link).
+All planned phases complete. Screen-awake behavior, system-theme tracking, ambulance handoff text localization, and remaining a11y items have all been implemented and committed. Remaining items require external resources: PWA icon artwork (Vladimir review pending), mobile device testing (iPhone Safari, Android Chrome), and deployment verification.
 
 ## Review status — 2026-10-24 08:51 UTC
 
