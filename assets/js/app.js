@@ -968,6 +968,7 @@ function showQuestion(qDef) {
     const btn = document.createElement('button');
     btn.className = 'q-btn ' + cls;
     const label = I18N.t('questions.' + qid + '.options.' + value);
+    btn.setAttribute('aria-label', label);
     btn.innerHTML = `<div class="q-btn-icon">${meta.icon}</div><div>${label}</div>`;
     btn.onclick = () => answerQuestion(qDef, { value, label });
     opts.appendChild(btn);
