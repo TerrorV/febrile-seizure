@@ -886,19 +886,19 @@ function checkMilestones() {
   if (!milestonesFired[2] && elapsed >= 120) {
     milestonesFired[2] = true;
     chime2();
-    document.querySelectorAll('.ms-tick')[0].classList.add('reached');
+    document.getElementById('ms-tick-2min').classList.add('reached');
     showBanner(I18N.t('milestones.2min.label'), I18N.t('milestones.2min.text'));
   }
   if (!milestonesFired[15] && elapsed >= 900) {
     milestonesFired[15] = true;
     alarm3();
-    document.querySelectorAll('.ms-tick')[1].classList.add('reached');
+    document.getElementById('ms-tick-15min').classList.add('reached');
     showBanner(I18N.t('milestones.15min.label'), I18N.t('milestones.15min.text'));
   }
   if (!milestonesFired[30] && elapsed >= 1800) {
     milestonesFired[30] = true;
     alarm3();
-    document.querySelectorAll('.ms-tick')[2].classList.add('reached');
+    document.getElementById('ms-tick-30min').classList.add('reached');
     showBanner(I18N.t('milestones.30min.label'), I18N.t('milestones.30min.text'));
   }
 }
@@ -1292,7 +1292,7 @@ function restart() {
   document.getElementById('alert-banner').classList.remove('visible');
   document.getElementById('strip-timer').textContent = '00:00';
   document.getElementById('ms-fill').style.width = '0%';
-  document.querySelectorAll('.ms-tick').forEach(t => t.classList.remove('reached'));
+  document.querySelectorAll('#milestone-bar .ms-tick').forEach(t => t.classList.remove('reached'));
   updateTimerStripPhase();
   renderBreathingResult();
   showScreen('screen-start');
