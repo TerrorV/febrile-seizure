@@ -701,6 +701,14 @@ verification remain unverified; no task acceptance was inferred.
   so unsupported or denied wake locks do not block the responder flow. `node --check`
   passes. `assets/js/app.js` only. Phase 7 a11y pass (screen-awake item).
 
+## Review status — 2026-11-17 01:15 UTC
+
+- **a11y: add aria-label to showQuestion button rendering** ✅ —
+  Added `btn.setAttribute('aria-label', label)` to `showQuestion()` so screen
+  readers announce each option's text in the breathing-question path. Complements
+  commit `2ee86e5` which covered `renderCurrentQuestion()`. `node --check` passes.
+  `assets/js/app.js` only. Phase 7 remaining a11y items (focusable elements with labels).
+
 ## Review status — 2026-11-06 06:57 UTC
 
 - **a11y: add aria-label to question answer buttons** ✅ —
