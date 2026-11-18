@@ -94,3 +94,7 @@ Settings and child profile data are stored in `localStorage` under namespaced ke
 - All data stays on the user's device. Nothing is sent to any server.
 - The settings panel shows a consent line: "Stored only on this device."
 - A "Clear saved data" button removes all stored settings and profile data.
+
+## Recent fixes
+
+- **2026-11-18** — `sw.js`: removed duplicate `activate` event listener that caused redundant cache cleanup and `clients.claim()` calls.
