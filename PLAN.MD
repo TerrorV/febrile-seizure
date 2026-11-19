@@ -755,3 +755,11 @@ installability, browser/device verification, and push parity remain
 unverified. In the 24-hour window, 14 scheduler runs were `ok`, 14 timed out, and 1
 was interrupted by gateway restart; only the two committed worker changes
 listed above are repository evidence of completed work.
+
+## Review status — 2026-11-19 03:22 UTC
+
+- **docs: update README file tree (eb7a144)** ✅ —
+  Added the complete current file tree to README.md, documenting PWA assets
+  (manifest.webmanifest, sw.js, icons/), plan/audit docs (PLAN.MD,
+  PLAN-FS-01-baseline.md, FS-02/03/04), and review logs (docs/reviews/).
+  README.md only. No functional changes.
