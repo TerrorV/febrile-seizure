@@ -7,16 +7,28 @@ Simple static emergency guide app for febrile seizure response. Online version c
 ```
 febrile-seizure/
 ├── index.html                          # Canonical entry point (HTML shell)
+├── manifest.webmanifest                # PWA manifest
+├── sw.js                               # Service worker (offline caching, updates)
 ├── assets/
 │   ├── css/
 │   │   └── app.css                     # All application styles
 │   ├── js/
 │   │   ├── app.js                      # Application logic (timer, questions, summary)
 │   │   └── i18n.js                     # Translation helper (I18N.t)
-│   └── i18n/
-│       ├── en.json                     # English translation dictionary
-│       ├── es.json                     # Spanish translation dictionary
-│       └── bg.json                     # Bulgarian translation dictionary
+│   ├── i18n/
+│   │   ├── en.json                     # English translation dictionary
+│   │   ├── es.json                     # Spanish translation dictionary
+│   │   └── bg.json                     # Bulgarian translation dictionary
+│   └── icons/
+│       ├── favicon.svg                 # Site favicon
+│       ├── icon-192.png                # PWA icon (192×192 placeholder)
+│       └── icon-512.png                # PWA icon (512×512 placeholder)
+├── docs/reviews/                       # Automated review logs
+├── PLAN.MD                             # Development plan and review history
+├── PLAN-FS-01-baseline.md              # Baseline audit findings
+├── FS-02-trigger-timing-misalignment.md # Question timing fixes
+├── FS-03-button-color-inversion.md     # Button color semantics
+└── FS-04-sound-notifications.md        # Sound notification feature
 └── .github/workflows/
     └── azure-static-web-apps-*.yml     # GitHub Actions deployment
 ```
