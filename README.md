@@ -110,3 +110,5 @@ Settings and child profile data are stored in `localStorage` under namespaced ke
 ## Recent fixes
 
 - **2026-11-18** — `sw.js`: removed duplicate `activate` event listener that caused redundant cache cleanup and `clients.claim()` calls.
+- **2026-11-17** — `assets/js/app.js`, `index.html`: added `id` attributes to milestone tick elements (`ms-2min`, `ms-15min`, `ms-30min`) and replaced index-based `querySelectorAll` selectors with `getElementById` for clearer targeting. `a11y`: added `aria-label` to showQuestion button rendering so screen readers announce each option's text.
+- **2026-11-06** — `assets/js/app.js`: fixed wake-lock release handle; `startSession()` now stores the returned lock object so `seizureStopped()` can release it. `summary.subtitle` localization wired to `I18N.t()`.
