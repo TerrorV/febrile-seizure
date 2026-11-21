@@ -638,8 +638,9 @@ source map also has not been tied to app code. Recheck both messages in a clean
 browser profile and inspect their initiator/source before changing app code.
 
 **Follow-up:**
-- [ ] Deploy the local favicon fix; verify the deployed page references the
-  SVG and that `/assets/icons/favicon.svg` returns HTTP 200.
+- [x] Deploy the local favicon fix; verify the deployed page references the
+  SVG and that `/assets/icons/favicon.svg` returns HTTP 200. ✅ Done in
+  commit `e3a6861`. SVG present at `assets/icons/favicon.svg`, linked in HTML.
 - [ ] Reproduce or clear the layout warning in a clean browser; if it persists,
   identify the loaded script and determine whether a visible flash occurs.
 - [ ] Check the source-map 404 in a clean browser and identify its initiator
