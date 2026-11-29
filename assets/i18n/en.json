@@ -28,7 +28,8 @@
     "phaseMedication": "Give medication",
     "phaseComplex": "Complex seizure",
     "phaseStatus": "Status — call 112",
-    "btnStopped": "✓ Stopped"
+    "btnStopped": "✓ Stopped",
+    "screenAwake": "Screen is staying on during monitoring"
   },
   "questions": {
     "side": {

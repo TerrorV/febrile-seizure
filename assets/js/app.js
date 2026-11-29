@@ -460,6 +460,12 @@ function initTheme() {
   });
 }
 
+// Keep the screen on while the seizure timer is running
+function screenAwake() {
+  const banner = document.getElementById('screen-awake-banner');
+  if (banner) banner.style.display = wakeLock && !wakeLock.released ? 'block' : 'none';
+}
+
 // ── Language switcher ──────────────────────────────────────────────────────────
 let languageChange = 0;
 async function switchLanguage(lang) {
@@ -502,6 +508,7 @@ function applyTranslations() {
   // Timer strip
   document.querySelector('[data-i18n="timer.duration"]').textContent = I18N.t('timer.duration');
   document.getElementById('btn-stopped').textContent = I18N.t('timer.btnStopped');
+  document.getElementById('screen-awake-banner').textContent = I18N.t('timer.screenAwake');
 
   // Waiting screen next-card label
   document.querySelector('[data-i18n="waiting.nextCardLabel"]').textContent = I18N.t('waiting.nextCardLabel');
@@ -790,7 +797,11 @@ async function startSession() {
   try { getAudio().resume(); } catch(e) {}
   startWall = new Date();
   running = true;
-  try { wakeLock = await navigator.wakeLock.request('screen'); } catch(e) {}
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', screenAwake);
+  } catch(e) { wakeLock = null; }
+  screenAwake();
   elapsed = 0;
   answers = [];
   milestonesFired = { 2: false, 15: false, 30: false };
@@ -998,6 +1009,8 @@ function seizureStopped() {
   const stopTime = elapsed;
 
   document.querySelector('.btn-stopped').style.display = 'none';
+  const banner = document.getElementById('screen-awake-banner');
+  if (banner) banner.style.display = 'none';
 
   currentQ = null;
   queuedQuestions = [];

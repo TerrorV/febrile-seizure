@@ -764,3 +764,11 @@ listed above are repository evidence of completed work.
   (manifest.webmanifest, sw.js, icons/), plan/audit docs (PLAN.MD,
   PLAN-FS-01-baseline.md, FS-02/03/04), and review logs (docs/reviews/).
   README.md only. No functional changes.
+
+## OpenAI overnight review — 2026-11-23 06:04 UTC
+
+**Screen-awake slice review:** The 04:23 `llamacpp-agent` run timed out before updating this plan. Its working changes added a status banner and changed stop-button visibility. Review found that assigning `document.hidden = false` cannot control the read-only browser visibility state, the banner claimed the screen was on even when Wake Lock was unsupported/denied, the stop button remained visible after stop, and the new banner text was not localized. Corrected the banner to reflect an active Wake Lock (and hide on release), restored stop-button hiding, and added English/Spanish/Bulgarian strings. The pre-existing Wake Lock request/release path remains the mechanism that requests screen-on behavior.
+
+**Checks:** `node --check assets/js/app.js`, locale/manifest JSON parsing, and `git diff --check` PASS. No browser/device, deployment, or installability verification was performed. Blank 192×192 and 512×512 PWA icons are authorized temporary placeholders; final artwork remains pending later Vladimir review and is not a blocker.
+
+**Synchronization:** The Gateway checkout was already 13 commits ahead of `origin/main` and contained the agent's uncommitted edits in `assets/js/app.js` and `index.html`. Review corrections and this note remain unstaged; pushing this branch would include pre-existing unpushed commits and agent changes, so no review commit or push was made.

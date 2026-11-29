@@ -28,7 +28,8 @@
     "phaseMedication": "Дайте лекарството",
     "phaseComplex": "Усложнен гърч",
     "phaseStatus": "Спешно състояние — обадете се на 112",
-    "btnStopped": "✓ Спря"
+    "btnStopped": "✓ Спря",
+    "screenAwake": "Екранът ще остане включен по време на наблюдението"
   },
   "questions": {
     "side": {

@@ -28,7 +28,8 @@
     "phaseMedication": "Administrar medicamento",
     "phaseComplex": "Convulsión compleja",
     "phaseStatus": "Estado epiléptico — llame al 112",
-    "btnStopped": "✓ Detenida"
+    "btnStopped": "✓ Detenida",
+    "screenAwake": "La pantalla permanecerá encendida durante la vigilancia"
   },
   "questions": {
     "side": {
