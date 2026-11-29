@@ -772,3 +772,21 @@ listed above are repository evidence of completed work.
 **Checks:** `node --check assets/js/app.js`, locale/manifest JSON parsing, and `git diff --check` PASS. No browser/device, deployment, or installability verification was performed. Blank 192×192 and 512×512 PWA icons are authorized temporary placeholders; final artwork remains pending later Vladimir review and is not a blocker.
 
 **Synchronization:** The Gateway checkout was already 13 commits ahead of `origin/main` and contained the agent's uncommitted edits in `assets/js/app.js` and `index.html`. Review corrections and this note remain unstaged; pushing this branch would include pre-existing unpushed commits and agent changes, so no review commit or push was made.
+
+## OpenAI 24-hour review — 2026-11-28 07:00 UTC
+
+**Result:** No Febrile source changes or completed plan task were found in 2026-11-27 07:00–2026-11-28 07:00 UTC. The hourly `llamacpp-agent` automation was already auto-disabled after 10 consecutive errors, so it had no expected slots in this window; no Febrile work by `local-agent` was found. Gateway-only dirty work dated 2026-11-23 remains untouched and is not accepted into canonical `develop`.
+
+**Checks:** Canonical JS syntax, manifest/locale JSON, 192×192 and 512×512 PNG dimensions, and `git diff --check` pass. The read-only browser was started after its initial check failed; all node routes and Gateway-to-node routes returned HTTP 200. The README deployment URL returned HTTP 404; deployment/installability remain unverified. Blank icons remain authorized temporary placeholders pending later Vladimir review, not a blocker.
+
+## OpenAI 24-hour review — 2026-11-29 07:00 UTC
+
+**Result: PARTIAL — no task completion or Febrile source commit in 2026-11-28 07:00–2026-11-29 07:00 UTC.** The hourly `llamacpp-agent` review job was auto-disabled on 2026-11-23 04:53:16 UTC after 10 consecutive errors, so there were no expected hourly slots in this window. Its last attempt (2026-11-23 04:23 UTC) timed out after model-call-started; delivery was unknown and no accepted worker result/commit is evidenced. The 2026-11-28 07:00 daily review completed successfully and was delivered at 07:03:18 UTC. No Febrile work by `local-agent` was found. Existing Gateway-only screen-awake edits are uncommitted carryover and are not accepted into canonical `develop`.
+
+**Branches:** Canonical node `develop` is `b41f749` = `origin/develop`, one commit beyond shared base `a3872c7` (`origin/main`). Gateway `main` is `a21ccff`, 13 commits ahead of `origin/main`; its six modified tracked paths remain untouched. The branch tips diverge; no merge, rebase, reset, or sync was done.
+
+**Checks/readiness:** JS syntax, manifest/locale JSON, 192×192 and 512×512 icon dimensions, and `git diff --check` pass on both checkouts. Node and Gateway GETs for `/`, `/febrile/README.md`, and `/febrile/plan` returned HTTP 200. README deployment URL returned HTTP 404; deployment/installability are unverified. Blank icons remain authorized placeholders; final artwork is pending later Vladimir review, not a blocker.
+
+**Follow-up:** Automation maintainer to diagnose the repeated model-call timeouts/context overflow and ensure the target agent instructions are explicitly followed before any future re-enable. No missed slots were replayed.
+
+**Synchronization:** The review entry remains unstaged. Commit creation failed because this node has no configured Git author identity; the node's remote-ref check also failed with `Host key verification failed`. No commit or push was made; the pre-existing plan edit was preserved.
