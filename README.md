@@ -23,7 +23,9 @@ febrile-seizure/
 │       ├── favicon.svg                 # Site favicon
 │       ├── icon-192.png                # PWA icon (192×192 placeholder)
 │       └── icon-512.png                # PWA icon (512×512 placeholder)
+├── docs/README.md                     # Documentation index
 ├── docs/reviews/                       # Automated review logs
+├── engineering/                        # Evidence-labelled engineering concepts
 ├── PLAN.MD                             # Development plan and review history
 ├── PLAN-FS-01-baseline.md              # Baseline audit findings
 ├── FS-02-trigger-timing-misalignment.md # Question timing fixes
@@ -112,3 +114,9 @@ Settings and child profile data are stored in `localStorage` under namespaced ke
 - **2026-11-18** — `sw.js`: removed duplicate `activate` event listener that caused redundant cache cleanup and `clients.claim()` calls.
 - **2026-11-17** — `assets/js/app.js`, `index.html`: added `id` attributes to milestone tick elements (`ms-2min`, `ms-15min`, `ms-30min`) and replaced index-based `querySelectorAll` selectors with `getElementById` for clearer targeting. `a11y`: added `aria-label` to showQuestion button rendering so screen readers announce each option's text.
 - **2026-11-06** — `assets/js/app.js`: fixed wake-lock release handle; `startSession()` now stores the returned lock object so `seizureStopped()` can release it. `summary.subtitle` localization wired to `I18N.t()`.
+
+## Project records
+
+- [Development plan and gated workstreams](PLAN.MD)
+- [FS-05 concept: country-specific emergency guidance](engineering/FS-05-regional-guidance.md) — evidence-gated proposal; no clinical threshold or implementation is approved.
+- [Documentation index](docs/README.md)

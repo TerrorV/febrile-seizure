@@ -605,6 +605,17 @@ Ship PWA install + offline caching and complete mobile testing.
   project JavaScript files pass `node --check`, and all three locale JSON files
   parse successfully. No regression or scope expansion found.
 
+## Owner-proposed gated workstream — FS-05 country-specific emergency guidance
+
+**Owner input — 2026-12-10 18:12:07 UTC:** Vladimir believes the 15-minute milestone may be based on Bulgarian and/or European guidelines, and suggests regional modifications based on the country selected in the profile may be useful. He also notes that the tool disclaims review by a medical professional. This is a hypothesis and product direction, not clinical validation. See [FS-05 concept and evidence register](engineering/FS-05-regional-guidance.md).
+
+**Gate:** BLOCKED until Task FS-05-00 completes a successful primary-source/prior-art review. Search-provider failure must be recorded as blocked, not as evidence that no prior art or guidance exists. This stream selects no architecture and closes no clinical, product, or release gate; no implementation is authorized here.
+
+- [ ] **FS-05-00 — Evidence and prior-art review.** Dependency: none. Search existing guidance sources and suitable maintained/open solutions; read primary sources for each candidate jurisdiction. Register claims with evidence labels; distinguish seizure classification from emergency-services action; downgrade unsupported claims in the concept doc. **Accept when:** sources, jurisdiction, exact action, publication/review date, and limits are recorded; owner-provided 15-minute basis is either substantiated for its exact use or remains explicitly unresolved; failed search/source access remains a blocker. **Output:** `engineering/FS-05-regional-guidance/evidence/`.
+- [ ] **FS-05-01 — Qualified clinical and jurisdiction review.** Dependency: FS-05-00. Obtain qualified review for each proposed jurisdiction and exact timer/action wording; document reviewer qualifications, source citations, scope, and unresolved disagreements. **Accept when:** each proposed instruction has explicit, jurisdiction-matched support and review, or is removed from the candidate set; no threshold is inferred from a classification definition. **Output:** `engineering/FS-05-regional-guidance/review/`.
+- [ ] **FS-05-02 — Product requirements and owner decisions.** Dependency: FS-05-00 and FS-05-01. Specify supported jurisdiction meaning, country/profile selection, unset/unknown fallback, source attribution/update metadata, language behavior, and the boundary of the existing disclaimer. Keep the owner decisions in the concept doc open until Vladimir resolves them. **Accept when:** requirements and safety cases are reviewable, contradictions are resolved or explicitly blocking, and no clinical claim exceeds its source. **Output:** `engineering/FS-05-regional-guidance/requirements/`.
+- [ ] **FS-05-03 — Implementation and release proposal.** Dependency: FS-05-02 plus explicit owner decisions. Present options, tradeoffs, acceptance criteria, and validation plan without selecting an architecture or implementing behavior. **Accept when:** Vladimir can make an informed separate decision on whether to authorize implementation; this task itself does not close that gate. **Output:** `engineering/FS-05-regional-guidance/proposal/`.
+
 ## Future Items After This Plan
 
 - Keep the device screen awake while the responder timer/session is active, using the Screen Wake Lock API where available; release the wake lock when the session ends and handle unsupported, denied, or interrupted wake locks gracefully.
@@ -730,6 +741,13 @@ milestone is at 15 minutes. The information panel includes the 5-minute warning,
 but this change does not alter the timer thresholds. Reconcile the timer flow
 with qualified, locally applicable medical guidance before treating the app as
 first-aid advice. Pushing to main triggers the Azure deployment workflow.
+
+**Owner clarification — 2026-12-10 18:12:07 UTC:** Vladimir believes the
+15-minute milestone may be based on Bulgarian and/or European guidelines and
+suggests considering country-specific guidance selected in the profile. This
+basis remains unverified; the app's disclaimer says it has not been reviewed by,
+endorsed by, or affiliated with a medical professional, organization, or health
+authority. See the gated [FS-05 concept and workstream](engineering/FS-05-regional-guidance.md).
 
 - [ ] Re-test the deployed site in a clean browser and an existing installed
   PWA. The blank-page symptom was not reproduced here; if it persists, capture
