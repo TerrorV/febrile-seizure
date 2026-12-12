@@ -612,3 +612,7 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* Banners are hidden until JS removes .hidden (was only defined for timer/milestone) */
+.update-banner.hidden,
+.install-banner.hidden { display: none; }
