@@ -25,6 +25,7 @@ Live site (deployed from `main`): https://thankful-pebble-0941e1c10.5.azurestati
 2. **Never weaken the disclaimer** or imply medical review.
 3. **Emergency flow first.** "Start timer now" stays one tap from the start screen.
    No banner, prompt, permission request or setting may block or delay it.
+   Permissions (microphone etc.) are requested only from Settings, never during a session.
 4. **Medical copy in es/bg is unreviewed.** If you change English medical text,
    update es/bg too and add the key to the FS-14 review list in `PLAN.MD`.
 5. **FS-05 (country-specific guidance) is gated.** Research only, no implementation.

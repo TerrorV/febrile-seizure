@@ -352,7 +352,11 @@ const EN = {
         "no": "Child still unresponsive after seizure"
       }
     },
-    "notedAt": "Noted at {time}"
+    "notedAt": "Noted at {time}",
+    "scriptAge": "My child is {age} old. ",
+    "scriptWeight": "They weigh about {kg} kg. ",
+    "reportAge": "Child age: {age}",
+    "reportWeight": "Weight: {kg} kg"
   },
   "update": {
     "available": "A new version is available.",
@@ -367,17 +371,27 @@ const EN = {
   "settings": {
     "title": "Settings",
     "childProfile": "Child profile",
-    "age": "Age (years)",
     "weight": "Weight (kg)",
     "theme": "Theme",
     "appearance": "Appearance",
     "language": "Language",
     "clearData": "Clear saved data",
     "confirmClear": "Clear all saved data?",
-    "consent": "Stored only on this device"
+    "consent": "Stored only on this device",
+    "birthMonth": "Birth month and year",
+    "ageNow": "Age today: {age}",
+    "ageLegacy": "Saved age: {years} years. Add the birth month so the age updates automatically.",
+    "birthInvalid": "Enter a month in the past (child under 18)."
   },
   "banner": {
     "label": "Action needed"
+  },
+  "age": {
+    "year": "year",
+    "years": "years",
+    "month": "month",
+    "months": "months",
+    "separator": ", "
   }
 };
 
@@ -780,6 +794,48 @@ const SETTINGS_KEY = 'febrile-seizure-settings';
 const VERSION_KEY = 'febrile-seizure-settings-version';
 const SCHEMA_VERSION = 1;
 
+// ── Child age (from birth month, so it stays current) ─────────────────────────
+// settings.birthMonth is "YYYY-MM". Older installs stored settings.age (years),
+// which is still shown and used until a birth month is entered.
+function parseBirthMonth(value, now = new Date()) {
+  const m = /^(\d{4})-(\d{2})$/.exec(value || '');
+  if (!m) return null;
+  const y = Number(m[1]), mo = Number(m[2]);
+  if (mo < 1 || mo > 12) return null;
+  const months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - mo);
+  if (months < 0 || months >= 18 * 12) return null;
+  return { years: Math.floor(months / 12), months: months % 12, totalMonths: months };
+}
+
+function formatAge(age) {
+  const parts = [];
+  if (age.years > 0) parts.push(`${age.years} ${I18N.t(age.years === 1 ? 'age.year' : 'age.years')}`);
+  if (age.months > 0 || age.years === 0) parts.push(`${age.months} ${I18N.t(age.months === 1 ? 'age.month' : 'age.months')}`);
+  return parts.join(I18N.t('age.separator'));
+}
+
+/** Current age text for summaries, or null if unknown. */
+function childAgeText() {
+  const s = readSettings();
+  const age = parseBirthMonth(s.birthMonth);
+  if (age) return formatAge(age);
+  if (typeof s.age === 'number' && s.age >= 0) return formatAge({ years: s.age, months: 0 });
+  return null;
+}
+
+function updateAgeDisplay() {
+  const el = document.getElementById('settings-age-now');
+  const input = document.getElementById('settings-birth');
+  if (!el || !input) return;
+  if (input.value) {
+    const age = parseBirthMonth(input.value);
+    el.textContent = age ? I18N.t('settings.ageNow', { age: formatAge(age) }) : I18N.t('settings.birthInvalid');
+    return;
+  }
+  const legacy = readSettings().age;
+  el.textContent = typeof legacy === 'number' ? I18N.t('settings.ageLegacy', { years: legacy }) : '';
+}
+
 function readSettings() {
   try {
     const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
@@ -805,10 +861,14 @@ function showSettings() {
   // Restore saved profile data
   try {
     const s = readSettings();
-    const ageEl = document.getElementById('settings-age');
+    const birthEl = document.getElementById('settings-birth');
     const weightEl = document.getElementById('settings-weight');
     const updatedEl = document.getElementById('settings-updated');
-    if (s.age) ageEl.value = s.age;
+    const now = new Date();
+    birthEl.max = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    birthEl.min = `${now.getFullYear() - 18}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    birthEl.value = s.birthMonth || '';
+    updateAgeDisplay();
     if (s.weight) weightEl.value = s.weight;
     if (s.updated) updatedEl.textContent = s.updated;
     else updatedEl.textContent = '—';
@@ -822,14 +882,16 @@ function showSettings() {
 function closeSettings() {
   // Persist profile data before closing
   try {
-    const ageEl = document.getElementById('settings-age');
+    const birthEl = document.getElementById('settings-birth');
     const weightEl = document.getElementById('settings-weight');
-    const age = ageEl.value ? Number(ageEl.value) : null;
+    const birthMonth = parseBirthMonth(birthEl.value) ? birthEl.value : null;
     const weight = weightEl.value ? Number(weightEl.value) : null;
-    if (age !== null || weight !== null) {
-      const existing = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+    if (birthMonth !== null || weight !== null) {
+      const existing = readSettings();
       const updated = new Date().toLocaleString();
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...existing, age, weight, updated }));
+      const next = { ...existing, weight, updated };
+      if (birthMonth) { next.birthMonth = birthMonth; delete next.age; } // birth month replaces legacy age
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
     }
   } catch(e) { /* ignore */ }
   const modal = document.getElementById('settings-modal');
@@ -839,7 +901,8 @@ function closeSettings() {
 function clearSavedData() {
   if (confirm(I18N.t('settings.confirmClear') || 'Clear all saved data?')) {
     localStorage.removeItem(SETTINGS_KEY);
-    document.getElementById('settings-age').value = '';
+    document.getElementById('settings-birth').value = '';
+    document.getElementById('settings-age-now').textContent = '';
     document.getElementById('settings-weight').value = '';
     document.getElementById('settings-updated').textContent = '—';
   }
@@ -1300,6 +1363,10 @@ function buildSummary(seizureDuration) {
   const postSideAns = answers.find(a => a.qid === 'post_side');
 
   let script = I18N.t('summary.scriptStart', { dur: durStr });
+  const ageText = childAgeText();
+  const savedWeight = readSettings().weight;
+  if (ageText) script += I18N.t('summary.scriptAge', { age: ageText });
+  if (typeof savedWeight === 'number' && savedWeight > 0) script += I18N.t('summary.scriptWeight', { kg: savedWeight });
   script += feverAns?.answer === 'hot' ? I18N.t('summary.scriptFever') : '';
   script += sideAns?.answer === 'one' ? I18N.t('summary.scriptOneSide') : '';
   script += sideAns?.answer === 'little' ? I18N.t('summary.scriptLittle') : '';
@@ -1311,7 +1378,7 @@ function buildSummary(seizureDuration) {
   script += postSideAns?.answer === 'weak' ? I18N.t('summary.scriptWeak') : '';
   if (typeof vitalChecks.breathsPerMin === 'number') script += I18N.t('summary.scriptBreathRate', { bpm: vitalChecks.breathsPerMin }) + ' ';
   script += '"' + I18N.t('summary.scriptEnd') + '"';
-  document.getElementById('ambulance-script').textContent = script;
+  document.getElementById('ambulance-script').textContent = script.replace(/<\/?strong>/g, '');
 
   showScreen('screen-summary');
 }
@@ -1321,6 +1388,10 @@ function shareReport() {
   const dur = document.getElementById('sum-duration').textContent;
   lines.push(I18N.t('summary.reportDuration', { dur }));
   lines.push(I18N.t('summary.reportStarted', { time: startWall ? startWall.toLocaleTimeString() : 'unknown' }));
+  const ageText = childAgeText();
+  const savedWeight = readSettings().weight;
+  if (ageText) lines.push(I18N.t('summary.reportAge', { age: ageText }));
+  if (typeof savedWeight === 'number' && savedWeight > 0) lines.push(I18N.t('summary.reportWeight', { kg: savedWeight }));
   lines.push('');
   lines.push(I18N.t('summary.reportObservations'));
   answers.forEach(a => {

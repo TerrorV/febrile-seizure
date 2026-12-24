@@ -62,6 +62,14 @@ review of the ES/BG copy (FS-14).
   `web-client-credentials-overrides.js.map`) don't reproduce in a clean Chromium
   profile. They come from a browser extension (password manager), not app code.
 
+- [x] **FS-19 — Age from birth month.** Settings asks for birth month and year
+  instead of age in years. The age is calculated each time, so it stays current
+  ("2 years, 5 months"). It's shown in settings and now included, with weight, in
+  the ambulance handover text and the shared report. Before this, age and weight
+  were saved but never used. Old saved ages (years) still work until a birth month
+  is entered. Also fixed: the handover text showed literal `<strong>` tags.
+  ✅ `tests/age.spec.js`
+
 ### Open
 
 - [ ] **FS-13 — Real-device testing.** Run [`docs/device-testing.md`](docs/device-testing.md)
@@ -81,6 +89,15 @@ review of the ES/BG copy (FS-14).
   work would only change it if a jurisdiction's guidance clearly differs.
 
 ### Proposed — voice (needs owner go-ahead)
+
+**Rule for any permission (owner, 2026-12-24): never ask during an emergency.**
+Voice features are switched on in Settings ahead of time, and any permission prompt
+happens there. During a session the app only checks permission state silently
+(`navigator.permissions.query`). If it isn't granted, it falls back to tap and text
+with no prompt. Text-to-speech needs no permission. Microphone persistence must be
+verified per platform in FS-13: Android Chrome / installed PWA keeps "Allow" for the
+site; iOS home-screen apps may ask again after relaunch.
+
 
 - [ ] **FS-17 — Spoken announcements (text-to-speech).** Speak milestone alerts and
   question prompts with the browser's built-in `speechSynthesis`. That needs no
@@ -103,7 +120,7 @@ review of the ES/BG copy (FS-14).
 
 ## Future ideas (not scheduled)
 
-- Age-aware breathing-rate interpretation.
+- Age-aware breathing-rate interpretation (now possible: age in months is known when a birth month is saved).
 - Optional caregiver notes; generic illness-timeline mode (local only).
 - Smartwatch onset detection for children with epilepsy.
 - Larger-text / screen-reader accessibility pass.

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fs-responder-v10';
+const CACHE_NAME = 'fs-responder-v11';
 const STATIC_ASSETS = [
   './',
   'index.html',

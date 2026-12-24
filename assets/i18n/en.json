@@ -351,7 +351,11 @@
         "no": "Child still unresponsive after seizure"
       }
     },
-    "notedAt": "Noted at {time}"
+    "notedAt": "Noted at {time}",
+    "scriptAge": "My child is {age} old. ",
+    "scriptWeight": "They weigh about {kg} kg. ",
+    "reportAge": "Child age: {age}",
+    "reportWeight": "Weight: {kg} kg"
   },
   "update": {
     "available": "A new version is available.",
@@ -366,16 +370,26 @@
   "settings": {
     "title": "Settings",
     "childProfile": "Child profile",
-    "age": "Age (years)",
     "weight": "Weight (kg)",
     "theme": "Theme",
     "appearance": "Appearance",
     "language": "Language",
     "clearData": "Clear saved data",
     "confirmClear": "Clear all saved data?",
-    "consent": "Stored only on this device"
+    "consent": "Stored only on this device",
+    "birthMonth": "Birth month and year",
+    "ageNow": "Age today: {age}",
+    "ageLegacy": "Saved age: {years} years. Add the birth month so the age updates automatically.",
+    "birthInvalid": "Enter a month in the past (child under 18)."
   },
   "banner": {
     "label": "Action needed"
+  },
+  "age": {
+    "year": "year",
+    "years": "years",
+    "month": "month",
+    "months": "months",
+    "separator": ", "
   }
 }

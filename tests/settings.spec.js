@@ -4,19 +4,19 @@ const { expect, openApp, waitReady, startFrozenSession } = require('./helpers');
 test('child profile persists and can be cleared', async ({ page }) => {
   await openApp(page);
   await page.click('#btn-settings');
-  await page.fill('#settings-age', '3');
+  await page.fill('#settings-birth', '2023-06');
   await page.fill('#settings-weight', '14.5');
   await page.click('.settings-close');
 
   await page.reload();
   await waitReady(page);
   await page.click('#btn-settings');
-  await expect(page.locator('#settings-age')).toHaveValue('3');
+  await expect(page.locator('#settings-birth')).toHaveValue('2023-06');
   await expect(page.locator('#settings-weight')).toHaveValue('14.5');
 
   page.once('dialog', (d) => d.accept());
   await page.click('.settings-clear');
-  await expect(page.locator('#settings-age')).toHaveValue('');
+  await expect(page.locator('#settings-birth')).toHaveValue('');
   expect(await page.evaluate(() => localStorage.getItem('febrile-seizure-settings'))).toBeNull();
 });
 

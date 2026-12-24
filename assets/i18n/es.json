@@ -351,7 +351,11 @@
         "no": "Niño sigue sin respuesta después de la convulsión"
       }
     },
-    "notedAt": "Registrado a las {time}"
+    "notedAt": "Registrado a las {time}",
+    "scriptAge": "Mi hijo/a tiene {age}. ",
+    "scriptWeight": "Pesa unos {kg} kg. ",
+    "reportAge": "Edad del niño/a: {age}",
+    "reportWeight": "Peso: {kg} kg"
   },
   "update": {
     "available": "Hay una nueva versión disponible.",
@@ -366,16 +370,26 @@
   "settings": {
     "title": "Configuración",
     "childProfile": "Perfil del niño",
-    "age": "Edad (años)",
     "weight": "Peso (kg)",
     "theme": "Tema",
     "consent": "Almacenado solo en este dispositivo",
     "appearance": "Apariencia",
     "language": "Idioma",
     "clearData": "Borrar datos guardados",
-    "confirmClear": "¿Borrar todos los datos guardados?"
+    "confirmClear": "¿Borrar todos los datos guardados?",
+    "birthMonth": "Mes y año de nacimiento",
+    "ageNow": "Edad hoy: {age}",
+    "ageLegacy": "Edad guardada: {years} años. Añada el mes de nacimiento para que la edad se actualice sola.",
+    "birthInvalid": "Introduzca un mes pasado (menor de 18 años)."
   },
   "banner": {
     "label": "Acción necesaria"
+  },
+  "age": {
+    "year": "año",
+    "years": "años",
+    "month": "mes",
+    "months": "meses",
+    "separator": " y "
   }
 }

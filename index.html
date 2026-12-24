@@ -142,8 +142,9 @@
     <div class="settings-body">
       <div class="settings-section">
         <div class="settings-section-label" data-i18n="settings.childProfile">Child profile</div>
-        <label class="settings-label" data-i18n="settings.age">Age (years)</label>
-        <input type="number" id="settings-age" min="0" max="18" class="settings-input" placeholder="0–18" />
+        <label class="settings-label" for="settings-birth" data-i18n="settings.birthMonth">Birth month and year</label>
+        <input type="month" id="settings-birth" class="settings-input" placeholder="YYYY-MM" oninput="updateAgeDisplay()" />
+        <div class="settings-last-updated" id="settings-age-now"></div>
         <label class="settings-label" data-i18n="settings.weight">Weight (kg)</label>
         <input type="number" id="settings-weight" min="0" max="100" step="0.1" class="settings-input" placeholder="kg" />
         <div class="settings-last-updated" id="settings-updated">—</div>
