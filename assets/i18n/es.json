@@ -26,6 +26,7 @@
     "duration": "duración de la convulsión",
     "phaseObserving": "Observando",
     "phaseMedication": "Administrar medicamento",
+    "phaseCall": "Llame al 112 ahora",
     "phaseComplex": "Convulsión compleja",
     "phaseStatus": "Estado epiléptico — llame al 112",
     "btnStopped": "✓ Detenida",
@@ -188,7 +189,7 @@
     "phase2": {
       "emoji": "🚨",
       "title": "Emergencia — llame al 112",
-      "body": "Esta convulsión dura más de 15 minutos. Los servicios de emergencia deben estar en camino.",
+      "body": "Esta convulsión dura más de 5 minutos. Llame al 112 ahora si aún no lo ha hecho. Los servicios de emergencia deben estar en camino.",
       "actions": [
         "Manténgase en línea con el 112",
         "Manténgalo de costado",
@@ -203,13 +204,17 @@
       "label": "⚠ 2 minutos",
       "text": "Si tiene medicamento disponible, adminióstrelo ahora. Siga vigilando la respiración."
     },
+    "5min": {
+      "label": "🚨 5 minutos — llame al 112 ahora",
+      "text": "La convulsión dura más de 5 minutos. Llame al 112 ahora si aún no lo ha hecho. Administre el medicamento de emergencia si está recetado."
+    },
     "15min": {
-      "label": "🚨 15 minutos — llame a emergencias ahora",
-      "text": "Esta es una convulsión compleja. Llame al 112 inmediatamente si no lo ha hecho ya."
+      "label": "⚠ 15 minutos — convulsión febril compleja",
+      "text": "La convulsión ha durado 15 minutos, por lo que ahora se considera una convulsión febril compleja. Infórmelo al equipo de emergencias. Si aún no ha llamado al 112, llame ahora."
     },
     "30min": {
       "label": "🚨 30 minutos — estado epiléptico febril",
-      "text": "Indique a la ambulancia que la convulsión ha durado 30 minutos. Manténgase en línea con emergencias."
+      "text": "La convulsión ha durado 30 minutos, por lo que ahora se considera estado epiléptico febril. Infórmelo al equipo de emergencias y manténgase en línea con el 112."
     }
   },
   "banners": {

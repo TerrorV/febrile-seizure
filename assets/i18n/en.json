@@ -26,6 +26,7 @@
     "duration": "seizure duration",
     "phaseObserving": "Observing",
     "phaseMedication": "Give medication",
+    "phaseCall": "Call 112 now",
     "phaseComplex": "Complex seizure",
     "phaseStatus": "Status — call 112",
     "btnStopped": "✓ Stopped",
@@ -188,7 +189,7 @@
     "phase2": {
       "emoji": "🚨",
       "title": "Emergency — call 112",
-      "body": "This seizure is lasting longer than 15 minutes. Emergency services must be on the way.",
+      "body": "This seizure has lasted more than 5 minutes. Call 112 now if you haven't already. Emergency services should be on the way.",
       "actions": [
         "Stay on the phone with 112",
         "Keep them on their side",
@@ -203,13 +204,17 @@
       "label": "⚠ 2 minutes",
       "text": "If medication is available, give it now. Keep watching the breathing."
     },
+    "5min": {
+      "label": "🚨 5 minutes — call 112 now",
+      "text": "The seizure has lasted more than 5 minutes. Call 112 now if you haven't already. Give emergency medication if prescribed."
+    },
     "15min": {
-      "label": "🚨 15 minutes — call emergency services now",
-      "text": "This is a complex seizure. Call 112 immediately if you haven't already."
+      "label": "⚠ 15 minutes — complex febrile seizure",
+      "text": "The seizure has lasted 15 minutes, so it is now classed as a complex febrile seizure. Tell the emergency team. If you have not called 112 yet, call now."
     },
     "30min": {
       "label": "🚨 30 minutes — febrile status epilepticus",
-      "text": "Tell the ambulance the seizure has lasted 30 minutes. Stay on the phone with emergency services."
+      "text": "The seizure has lasted 30 minutes, so it is now classed as febrile status epilepticus. Tell the emergency team and stay on the phone with 112."
     }
   },
   "banners": {

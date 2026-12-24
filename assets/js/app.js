@@ -4,7 +4,7 @@ const EN = {
     "title": "Seizure First Aid",
     "langName": "English"
   },
-"start": {
+  "start": {
     "subtitle": "Press start the moment the seizure begins. I'll guide you through what to watch for.",
     "startButton": "Start timer now",
     "note": "Works without a thermometer, scale, or watch",
@@ -27,6 +27,7 @@ const EN = {
     "duration": "seizure duration",
     "phaseObserving": "Observing",
     "phaseMedication": "Give medication",
+    "phaseCall": "Call 112 now",
     "phaseComplex": "Complex seizure",
     "phaseStatus": "Status — call 112",
     "btnStopped": "✓ Stopped"
@@ -187,7 +188,7 @@ const EN = {
     "phase2": {
       "emoji": "🚨",
       "title": "Emergency — call 112",
-      "body": "This seizure is lasting longer than 15 minutes. Emergency services must be on the way.",
+      "body": "This seizure has lasted more than 5 minutes. Call 112 now if you haven't already. Emergency services should be on the way.",
       "actions": [
         "Stay on the phone with 112",
         "Keep them on their side",
@@ -202,13 +203,17 @@ const EN = {
       "label": "⚠ 2 minutes",
       "text": "If medication is available, give it now. Keep watching the breathing."
     },
+    "5min": {
+      "label": "🚨 5 minutes — call 112 now",
+      "text": "The seizure has lasted more than 5 minutes. Call 112 now if you haven't already. Give emergency medication if prescribed."
+    },
     "15min": {
-      "label": "🚨 15 minutes — call emergency services now",
-      "text": "This is a complex seizure. Call 112 immediately if you haven't already."
+      "label": "⚠ 15 minutes — complex febrile seizure",
+      "text": "The seizure has lasted 15 minutes, so it is now classed as a complex febrile seizure. Tell the emergency team. If you have not called 112 yet, call now."
     },
     "30min": {
       "label": "🚨 30 minutes — febrile status epilepticus",
-      "text": "Tell the ambulance the seizure has lasted 30 minutes. Stay on the phone with emergency services."
+      "text": "The seizure has lasted 30 minutes, so it is now classed as febrile status epilepticus. Tell the emergency team and stay on the phone with 112."
     }
   },
   "banners": {
@@ -344,7 +349,7 @@ let startWall = null;
 let running = false;
 let wakeLock = null;
 let sessionEnded = false;
-let milestonesFired = { 2: false, 15: false, 30: false };
+let milestonesFired = { 2: false, 5: false, 15: false, 30: false };
 let answers = [];   // { qid, answer, label, elapsed }
 let queuedQuestions = [];
 let currentQ = null;
@@ -804,7 +809,7 @@ async function startSession() {
   screenAwake();
   elapsed = 0;
   answers = [];
-  milestonesFired = { 2: false, 15: false, 30: false };
+  milestonesFired = { 2: false, 5: false, 15: false, 30: false };
   queuedQuestions = [...QUESTION_IDS.filter(q => q.triggerAt !== null)];
   sessionEnded = false;
   clearBreathingTimers();
@@ -853,9 +858,12 @@ function updateTimerStripPhase() {
   if (elapsed < 120) {
     ph.className = 'strip-phase';
     ph.textContent = I18N.t('timer.phaseObserving');
-  } else if (elapsed < 900) {
+  } else if (elapsed < 300) {
     ph.className = 'strip-phase phase-warn';
     ph.textContent = I18N.t('timer.phaseMedication');
+  } else if (elapsed < 900) {
+    ph.className = 'strip-phase phase-alert';
+    ph.textContent = I18N.t('timer.phaseCall');
   } else if (elapsed < 1800) {
     ph.className = 'strip-phase phase-alert';
     ph.textContent = I18N.t('timer.phaseComplex');
@@ -878,7 +886,7 @@ function updateTimerStrip() {
     el.className = 'strip-timer';
     updateTimerStripPhase();
     fill.style.background = 'var(--ok)';
-  } else if (elapsed < 900) {
+  } else if (elapsed < 300) {
     el.className = 'strip-timer phase-warn';
     updateTimerStripPhase();
     fill.style.background = 'var(--warn)';
@@ -899,6 +907,12 @@ function checkMilestones() {
     chime2();
     document.getElementById('ms-tick-2min').classList.add('reached');
     showBanner(I18N.t('milestones.2min.label'), I18N.t('milestones.2min.text'));
+  }
+  if (!milestonesFired[5] && elapsed >= 300) {
+    milestonesFired[5] = true;
+    alarm3();
+    document.getElementById('ms-tick-5min').classList.add('reached');
+    showBanner(I18N.t('milestones.5min.label'), I18N.t('milestones.5min.text'));
   }
   if (!milestonesFired[15] && elapsed >= 900) {
     milestonesFired[15] = true;
@@ -1083,7 +1097,7 @@ function handleAnswer(qid, value) {
 function getWaitingPhase() {
   let phaseKey = 'phase0';
   if (elapsed < 120) phaseKey = 'phase0';
-  else if (elapsed < 900) phaseKey = 'phase1';
+  else if (elapsed < 300) phaseKey = 'phase1';
   else phaseKey = 'phase2';
 
   // Resolve from the current i18n dictionary (complex object, not a leaf string)
@@ -1287,7 +1301,7 @@ function restart() {
   clearBreathingTimers();
   elapsed = 0; running = false; sessionEnded = false; currentQ = null;
   answers = []; queuedQuestions = [];
-  milestonesFired = { 2: false, 15: false, 30: false };
+  milestonesFired = { 2: false, 5: false, 15: false, 30: false };
   breathingSecondsLeft = BREATH_WINDOW_SECONDS;
   breathTapCount = 0;
   breathingStarted = false;
