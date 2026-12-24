@@ -24,16 +24,33 @@ febrile-seizure/
 │       ├── icon-192.png                # PWA icon (192×192 placeholder)
 │       └── icon-512.png                # PWA icon (512×512 placeholder)
 ├── docs/README.md                     # Documentation index
-├── docs/reviews/                       # Automated review logs
+├── docs/reviews/                       # Review logs (never in PLAN.MD)
+├── docs/history/                       # Archived plan history
+├── docs/device-testing.md              # Real-phone release checklist
 ├── engineering/                        # Evidence-labelled engineering concepts
-├── PLAN.MD                             # Development plan and review history
+├── AGENTS.md / CLAUDE.md               # Rules for coding agents (read first)
+├── PLAN.MD                             # Current plan, decisions and task status
+├── package.json, playwright.config.js  # Dev-only test tooling (not a build step)
+├── tests/                              # Playwright end-to-end tests
+├── scripts/check.mjs, sync-en.mjs      # Static checks; sync en.json into app.js
 ├── PLAN-FS-01-baseline.md              # Baseline audit findings
 ├── FS-02-trigger-timing-misalignment.md # Question timing fixes
 ├── FS-03-button-color-inversion.md     # Button color semantics
 └── FS-04-sound-notifications.md        # Sound notification feature
 └── .github/workflows/
-    └── azure-static-web-apps-*.yml     # GitHub Actions deployment
+    ├── azure-static-web-apps-thankful-pebble-*.yml  # Deploy on push to main
+    └── test.yml                        # npm test on develop and PRs
 ```
+
+## Development
+
+```bash
+npm install && npx playwright install chromium   # once
+npm test                                          # static checks + Playwright (desktop + mobile)
+npm run serve                                     # http://127.0.0.1:4173/
+```
+
+English text lives in `assets/i18n/en.json` and is copied into `assets/js/app.js` with `npm run sync:en`. See `AGENTS.md` for the rules.
 
 ## Local files
 
