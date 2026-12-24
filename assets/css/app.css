@@ -616,3 +616,9 @@
 /* Banners are hidden until JS removes .hidden (was only defined for timer/milestone) */
 .update-banner.hidden,
 .install-banner.hidden { display: none; }
+.install-actions { display: flex; gap: 8px; margin-left: 12px; }
+.install-banner button.install-dismiss {
+  background: transparent;
+  color: var(--success-text);
+  border: 1px solid var(--success-text);
+}

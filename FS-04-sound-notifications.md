@@ -24,6 +24,7 @@ In a seizure emergency, the caregiver is often holding the child, wiping them, o
 | Event | Sound |
 |---|---|
 | 2-minute milestone | ✅ `chime2()` — two-tone chime |
+| 5-minute milestone (call 112) | ✅ `alarm3()` (added 2026-12-24) |
 | 15-minute milestone | ✅ `chime2()` |
 | 30-minute milestone | ✅ `chime2()` |
 | Breathing countdown | ✅ `chime2()` per second |

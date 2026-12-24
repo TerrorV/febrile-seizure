@@ -359,7 +359,9 @@
   },
   "install": {
     "banner": "Añade a la pantalla de inicio para acceso rápido",
-    "installNow": "Instalar"
+    "installNow": "Instalar",
+    "iosHint": "Para instalar: toque Compartir y luego «Añadir a pantalla de inicio».",
+    "dismiss": "Ahora no"
   },
   "settings": {
     "title": "Configuración",

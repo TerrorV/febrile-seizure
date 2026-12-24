@@ -359,7 +359,9 @@
   },
   "install": {
     "banner": "Add to your home screen for quick access",
-    "installNow": "Install"
+    "installNow": "Install",
+    "iosHint": "To install: tap Share, then “Add to Home Screen”.",
+    "dismiss": "Not now"
   },
   "settings": {
     "title": "Settings",

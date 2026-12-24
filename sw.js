@@ -4,6 +4,7 @@ const STATIC_ASSETS = [
   'index.html',
   'manifest.webmanifest',
   'assets/css/app.css',
+  'assets/js/i18n.js',
   'assets/js/app.js',
   'assets/i18n/en.json',
   'assets/i18n/bg.json',

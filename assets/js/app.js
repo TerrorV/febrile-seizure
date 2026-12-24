@@ -30,7 +30,8 @@ const EN = {
     "phaseCall": "Call 112 now",
     "phaseComplex": "Complex seizure",
     "phaseStatus": "Status — call 112",
-    "btnStopped": "✓ Stopped"
+    "btnStopped": "✓ Stopped",
+    "screenAwake": "Screen is staying on during monitoring"
   },
   "questions": {
     "side": {
@@ -92,7 +93,8 @@ const EN = {
       "breathWaiting": "Waiting for first tap",
       "breathCount": "Count: {count}",
       "breathNoRecorded": "No breathing check recorded yet.",
-      "breathsPerMin": "+1 breath"
+      "breathsPerMin": "+1 breath",
+      "secondsLeft": "{count}s left"
     },
     "breathing_effort": {
       "context": "At 6 minutes",
@@ -248,6 +250,18 @@ const EN = {
     "noResponse": {
       "label": "⚠ No response",
       "text": "No reaction to voice or touch. Keep timing the seizure and update emergency services."
+    },
+    "breathSlow": {
+      "label": "⚠ Slow breathing",
+      "text": "Breathing appears slow ({bpm}/min). Keep watching closely and call 112 if breathing worsens."
+    },
+    "breathFast": {
+      "label": "⚠ Fast breathing",
+      "text": "Breathing appears fast ({bpm}/min). This can happen with fever; continue close monitoring."
+    },
+    "breathOk": {
+      "label": "✓ Breathing OK",
+      "text": "Breathing rate recorded at {bpm}/min."
     }
   },
   "summary": {
@@ -259,11 +273,11 @@ const EN = {
     "prolonged": "Prolonged — medication was due",
     "sectionWhatHappened": "What happened",
     "ambulanceTitle": "📞 Tell the ambulance",
-    "btnShare": "Share / copy summary",
+    "btnShare": "↖ Share / copy summary",
     "btnRestart": "Start over",
     "btnCopied": "✓ Copied to clipboard",
     "reportTitle": "SEIZURE SUMMARY",
-    "reportSeparator": "=============",
+    "reportSeparator": "===========",
     "reportDuration": "Duration: {dur}",
     "reportStarted": "Started: {time}",
     "reportObservations": "OBSERVATIONS:",
@@ -339,6 +353,31 @@ const EN = {
       }
     },
     "notedAt": "Noted at {time}"
+  },
+  "update": {
+    "available": "A new version is available.",
+    "reload": "Reload"
+  },
+  "install": {
+    "banner": "Add to your home screen for quick access",
+    "installNow": "Install",
+    "iosHint": "To install: tap Share, then “Add to Home Screen”.",
+    "dismiss": "Not now"
+  },
+  "settings": {
+    "title": "Settings",
+    "childProfile": "Child profile",
+    "age": "Age (years)",
+    "weight": "Weight (kg)",
+    "theme": "Theme",
+    "appearance": "Appearance",
+    "language": "Language",
+    "clearData": "Clear saved data",
+    "confirmClear": "Clear all saved data?",
+    "consent": "Stored only on this device"
+  },
+  "banner": {
+    "label": "Action needed"
   }
 };
 
@@ -530,6 +569,15 @@ function applyTranslations() {
   if (currentQ && document.getElementById('screen-question').classList.contains('active')) {
     renderCurrentQuestion();
   }
+
+  // Static labels marked with data-i18n (settings, install/update banners, …).
+  // The alert banner label is set by showBanner(), so it is skipped here.
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if (el.closest('#alert-banner')) return;
+    const key = el.getAttribute('data-i18n');
+    const value = I18N.t(key);
+    if (value !== key) el.textContent = value;
+  });
 
   // Update timer strip phase
   updateTimerStripPhase();
@@ -799,6 +847,7 @@ function clearSavedData() {
 
 // ── Session logic ──────────────────────────────────────────────────────────────
 async function startSession() {
+  if (typeof hideInstallBanner === 'function') hideInstallBanner();
   try { getAudio().resume(); } catch(e) {}
   startWall = new Date();
   running = true;
