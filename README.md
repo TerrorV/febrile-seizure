@@ -65,7 +65,7 @@ English text lives in `assets/i18n/en.json` and is copied into `assets/js/app.js
    - Value: deployment token from Azure
 4. Push to `main`.
 
-The workflow file at `.github/workflows/azure-static-web-apps-happy-smoke-0c1463103.yml` deploys the app automatically.
+The workflow file at `.github/workflows/azure-static-web-apps-thankful-pebble-0941e1c10.yml` deploys the app automatically.
 
 ## Translation file format
 

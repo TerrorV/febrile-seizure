@@ -114,7 +114,8 @@ site; iOS home-screen apps may ask again after relaunch.
   offline. Option B: on-device recognition with a small keyword-spotting model in
   WebAssembly (e.g. Vosk). Works offline, but model files are tens of MB per
   language, and Bulgarian model availability must be checked. Needs: microphone
-  permission requested at Start, not later; a fixed vocabulary per question
+  permission requested only from Settings before a session, never during an emergency;
+  use voice capture only when permission is already granted; a fixed vocabulary per question
   ("yes/no/да/не/sí"); read-back confirmation for danger answers; a noise-tolerant
   design (crying child). *Accept:* defined after a short spike comparing A and B on the test phones.
 
