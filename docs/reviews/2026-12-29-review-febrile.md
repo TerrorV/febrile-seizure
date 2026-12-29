@@ -10,7 +10,7 @@
 - **FS-15 artwork** remains pending later Vladimir review, not a blocker ([owner decision](https://github.com/TerrorV/febrile-seizure/blob/75db2a7d85cd80b1cd739f58e984c8d7552ee6a4/PLAN.MD#L28-L32)). FS-05 remains gated; FS-17/18 remain proposals; no release was requested.
 
 ## Repository, checks, and deployment
-- Canonical engineering-node `develop` started clean at `75db2a7d85cd80b1cd739f58e984c8d7552ee6a4`, matching `origin/develop`. It was **8 commits ahead / 0 behind** `origin/main` (`f2a5859504483b2f2c0b0b92c7ae47e962f30d27); no merge, rebase, or reset.
+- Canonical engineering-node `develop` started clean at `75db2a7d85cd80b1cd739f58e984c8d7552ee6a4`, matching `origin/develop`. It was **8 commits ahead / 0 behind** `origin/main` (`f2a5859504483b2f2c0b0b92c7ae47e962f30d27`); no merge, rebase, or reset.
 - `node_modules` was present, so `npm ci` and browser installation were not needed. Static checks passed; Playwright reported **48 passed, 0 failed**.
 - The README's deployed URL returned **HTTP 200** ([README URL](https://github.com/TerrorV/febrile-seizure/blob/75db2a7d85cd80b1cd739f58e984c8d7552ee6a4/README.md#L1-L3)). This verifies reachability only, not deployed commit identity, installation, or offline behavior.
 - The viewer script existed but was not running. Started it with the prescribed command; `/`, `/febrile/`, `/febrile/README.md`, and `/febrile/plan` each returned **HTTP 200** on the node and from the Gateway via node address `172.21.0.5`.
