@@ -80,7 +80,7 @@ Use them for exploratory checks and screenshots. The suite in `tests/` is the re
 1. Serve the worktree: `python3 -m http.server <port> --bind 0.0.0.0` from the repo root.
    On the engineering node, **port 8765 is taken by the project review viewer**,
    so use e.g. 18931. The OpenClaw Gateway browser reaches the node at
-   `http://172.21.0.5:<port>/`.
+   `http://<node-ip>:<port>/`; get `<node-ip>` from `hostname -I` (it can change).
 2. `browser_navigate` to it, then `browser_console_messages` (level `error`). Expect none.
 3. You don't need to wait real minutes to drive the timer. Use `browser_evaluate`:
    ```js
